@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>恋爱时间线测试｜你的下一段恋爱什么时候来？TA 是谁？</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    background: #FFF3E4;
+    color: #4A3B32;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 28px 20px 56px; }
+  [hidden] { display: none !important; }
+
+  /* 欢迎页 */
+  .hero-badge {
+    display: inline-block; background: #FDEDE6; color: #E8684A;
+    font-size: 13px; padding: 4px 14px; border-radius: 999px; letter-spacing: 2px;
+  }
+  h1 { font-size: 30px; line-height: 1.5; margin: 18px 0 8px; }
+  .subtitle { color: #9A7B66; font-size: 15px; margin-bottom: 26px; }
+  .meta-row { display: flex; gap: 10px; margin: 22px 0 30px; }
+  .meta-item {
+    flex: 1; background: #fff; border-radius: 14px; padding: 14px 6px;
+    text-align: center; font-size: 13px; color: #9A7B66;
+  }
+  .meta-item b { display: block; font-size: 18px; color: #4A3B32; margin-bottom: 2px; }
+  .type-preview { display: flex; gap: 8px; margin-bottom: 30px; }
+  .type-chip {
+    flex: 1; border-radius: 12px; padding: 10px 2px; text-align: center;
+    font-size: 12px; background: #fff; color: #7B5E4B;
+  }
+  .type-chip .em { display: block; font-size: 22px; margin-bottom: 2px; }
+
+  .btn {
+    display: block; width: 100%; border: none; cursor: pointer;
+    background: #E8684A; color: #fff; font-size: 18px; font-weight: 600;
+    padding: 16px; border-radius: 999px; letter-spacing: 2px;
+    box-shadow: 0 6px 16px rgba(232,104,74,.28);
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-ghost {
+    background: #fff; color: #E8684A; box-shadow: none;
+    border: 1.5px solid #F0C9B8; font-size: 15px; padding: 13px;
+  }
+  .disclaimer { font-size: 12px; color: #B39A87; margin-top: 26px; line-height: 1.9; }
+
+  /* 答题页 */
+  .progress-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .progress-track { flex: 1; height: 8px; background: #F3E2D2; border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: #E8684A; border-radius: 99px; transition: width .3s; }
+  .progress-num { font-size: 13px; color: #9A7B66; white-space: nowrap; }
+  .q-tip { font-size: 12px; color: #B39A87; margin: 4px 0 18px; }
+  .q-title { font-size: 21px; font-weight: 700; line-height: 1.7; margin-bottom: 22px; }
+  .option {
+    background: #fff; border: 2px solid #F3E2D2; border-radius: 16px;
+    padding: 15px 16px; margin-bottom: 12px; font-size: 15px;
+    cursor: pointer; transition: all .15s; display: flex; gap: 10px; align-items: flex-start;
+  }
+  .option .letter {
+    flex: none; width: 26px; height: 26px; border-radius: 50%; margin-top: 3px;
+    background: #F7EADF; color: #B39A87; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option.selected { border-color: #E8684A; background: #FDEDE6; }
+  .option.selected .letter { background: #E8684A; color: #fff; }
+  .quiz-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+  .link-btn { background: none; border: none; color: #B39A87; font-size: 14px; cursor: pointer; padding: 8px 0; }
+  .link-btn:disabled { opacity: .35; }
+
+  /* 结果页 */
+  .result-head { text-align: center; margin-bottom: 22px; }
+  .result-head h2 { font-size: 24px; margin: 12px 0 6px; }
+  .badges { display: flex; gap: 10px; margin: 20px 0 8px; }
+  .badge {
+    flex: 1; border-radius: 16px; padding: 16px 8px; background: #fff; text-align: center;
+  }
+  .badge .k { font-size: 12px; color: #B39A87; }
+  .badge .v { font-size: 19px; font-weight: 700; color: #E8684A; margin-top: 4px; }
+  .card {
+    background: #fff; border-radius: 20px; padding: 22px 20px; margin-top: 16px;
+    box-shadow: 0 4px 18px rgba(123,74,50,.05);
+  }
+  .card-tag {
+    display: inline-block; font-size: 12px; color: #fff; background: #E8684A;
+    padding: 3px 12px; border-radius: 999px; margin-bottom: 10px; letter-spacing: 1px;
+  }
+  .card h3 { font-size: 19px; margin: 4px 0 12px; line-height: 1.6; }
+  .card p { font-size: 14.5px; margin: 10px 0; color: #6B5546; }
+  .card h4 { font-size: 15px; margin: 18px 0 6px; color: #4A3B32; }
+  .card ol { padding-left: 20px; margin: 8px 0; font-size: 14.5px; color: #6B5546; }
+  .card ol li { margin-bottom: 6px; }
+  .quote {
+    margin-top: 16px; padding: 16px; border-radius: 14px;
+    background: #FDEDE6; color: #D15A3C; font-size: 16px; font-weight: 600;
+    text-align: center; line-height: 1.9;
+  }
+  .save-tip { text-align: center; font-size: 13px; color: #B39A87; margin: 24px 0 14px; }
+  .result-btns { display: flex; flex-direction: column; gap: 12px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%);
+    background: rgba(74,59,50,.92); color: #fff; font-size: 14px;
+    padding: 10px 22px; border-radius: 999px; opacity: 0; transition: opacity .3s;
+    pointer-events: none;
+  }
+  .fade-in { animation: fadeIn .35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 欢迎页 -->
+  <section id="screen-welcome" class="fade-in">
+    <span class="hero-badge">娱乐向心理测试</span>
+    <h1>恋爱时间线测试</h1>
+    <div class="subtitle">你的下一段恋爱什么时候来？TA 是谁？</div>
+    <div class="meta-row">
+      <div class="meta-item"><b>12 道</b>情境选择题</div>
+      <div class="meta-item"><b>约 3 分钟</b>凭直觉作答</div>
+      <div class="meta-item"><b>双结果</b>时间线 + 画像</div>
+    </div>
+    <div class="type-preview">
+      <div class="type-chip"><span class="em">☀️</span>暖阳型</div>
+      <div class="type-chip"><span class="em">⛰️</span>山峰型</div>
+      <div class="type-chip"><span class="em">✨</span>星光型</div>
+      <div class="type-chip"><span class="em">🌊</span>清泉型</div>
+    </div>
+    <button class="btn" onclick="startQuiz()">开始测试</button>
+    <p class="disclaimer">本测试为娱乐向心理测试，基于你的选择偏好做娱乐性解读，结果仅供娱乐参考，不构成情感建议或对未来的承诺。所有作答仅在你的手机本地处理，不会被上传。</p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="screen-quiz" hidden>
+    <div class="progress-top">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-num" id="progressNum">1 / 12</div>
+    </div>
+    <div class="q-tip">凭第一直觉选择，不要反复纠结</div>
+    <div id="questionBox" class="fade-in">
+      <div class="q-title" id="qTitle"></div>
+      <div id="qOptions"></div>
+    </div>
+    <div class="quiz-footer">
+      <button class="link-btn" id="prevBtn" onclick="prevQuestion()">← 上一题</button>
+      <button class="link-btn" onclick="restart()">重新开始</button>
+    </div>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="screen-result" hidden>
+    <div class="result-head">
+      <span class="hero-badge">你的专属报告</span>
+      <h2>恋爱时间线报告</h2>
+      <div class="badges">
+        <div class="badge"><div class="k">🕐 恋爱时间线</div><div class="v" id="badgeTime"></div></div>
+        <div class="badge"><div class="k">💛 对象画像</div><div class="v" id="badgeType"></div></div>
+      </div>
+    </div>
+
+    <div class="card" id="timelineCard">
+      <span class="card-tag">时间线解读</span>
+      <h3 id="tlTitle"></h3>
+      <p id="tlDesc"></p>
+      <h4>给未来的你 3 句话</h4>
+      <ol id="tlTips"></ol>
+      <div class="quote" id="tlQuote"></div>
+    </div>
+
+    <div class="card" id="typeCard">
+      <span class="card-tag" id="typeTag">对象画像</span>
+      <h3 id="tyTitle"></h3>
+      <h4>🪞 TA 的样子</h4>
+      <p id="tyLook"></p>
+      <p id="tyJob"></p>
+      <h4>💫 你们最可能的相遇</h4>
+      <p id="tyMeet"></p>
+      <h4>🏠 恋爱后的日常</h4>
+      <p id="tyDaily"></p>
+      <h4>💌 写给你的提示</h4>
+      <p id="tyTip"></p>
+      <div class="quote" id="tyQuote"></div>
+    </div>
+
+    <div class="save-tip">长按或截图保存你的报告 · 欢迎回笔记评论区「报到」</div>
+    <div class="result-btns">
+      <button class="btn" onclick="copyResult()">复制我的结果</button>
+      <button class="btn btn-ghost" onclick="restart()">再测一次</button>
+    </div>
+    <p class="disclaimer">本报告为娱乐向心理测试结果，基于选择偏好做娱乐性解读，仅供娱乐参考，不构成情感建议或对未来的承诺。先把自己的日子过好，恋爱是锦上添花。</p>
+  </section>
+
+</div>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+/* t: 类型 W暖阳 S山峰 X星光 Q清泉；s: 时间分 1-4 */
+const QUESTIONS = [
+  { q: "理想中的周末，你最想怎么过？", opts: [
+    { t:"X", s:1, text:"去逛有意思的展览、演出或市集，说不定能认识新朋友" },
+    { t:"W", s:2, text:"和喜欢的人窝在家里，一起做饭看电影，哪也不去" },
+    { t:"S", s:3, text:"约靠谱的朋友小聚，聊聊彼此最近的计划和进展" },
+    { t:"Q", s:4, text:"一个人去咖啡馆看书发呆，享受不被打扰的安静" } ] },
+  { q: "哪种瞬间，最容易让你心跳漏半拍？", opts: [
+    { t:"S", s:2, text:"对方在众人面前落落大方地帮你解围，事后只淡淡一句「没事」" },
+    { t:"Q", s:3, text:"你随口提过的小事，被 TA 默默记在心里，某天突然兑现" },
+    { t:"X", s:1, text:"TA 突然凑近，笑着跟你分享一个只有你们懂的梗" },
+    { t:"W", s:4, text:"你情绪低落时，TA 什么都没问，只是安静地陪着你" } ] },
+  { q: "第一次约会，你最想去哪里？", opts: [
+    { t:"X", s:1, text:"Livehouse 或夜市，热闹、松弛、有话聊" },
+    { t:"S", s:2, text:"一家安静的餐厅，好好吃饭，认真聊天" },
+    { t:"W", s:3, text:"公园或江边散步，走着走着就聊了很多" },
+    { t:"Q", s:4, text:"书店或美术馆，各自逛，偶尔交换一个眼神" } ] },
+  { q: "你加班到深夜，最希望 TA 怎么做？", opts: [
+    { t:"S", s:1, text:"直接出现在公司楼下：「走，带你去吃点热的」" },
+    { t:"X", s:2, text:"发一串搞笑段子逗你：「辛苦了，笑一个再下班」" },
+    { t:"Q", s:3, text:"不催你，只说「我在，忙完叫我」，然后真的在线等你" },
+    { t:"W", s:4, text:"提前给你点好夜宵，附一句「记得趁热吃」" } ] },
+  { q: "一场旅行里，你最看重什么？", opts: [
+    { t:"X", s:1, text:"行程不用满，但每天都有新鲜事和意外的惊喜" },
+    { t:"W", s:2, text:"吃得好、住得舒服，节奏慢慢来" },
+    { t:"S", s:3, text:"攻略周全、交通住宿都安排妥当，不用操心" },
+    { t:"Q", s:4, text:"有一个能安静看风景、说说话的时刻" } ] },
+  { q: "吵架之后，你最需要对方做什么？", opts: [
+    { t:"X", s:2, text:"先把你逗笑，气消了再讲道理" },
+    { t:"S", s:1, text:"直接说清楚：「问题在哪，我们怎么解决」" },
+    { t:"W", s:3, text:"给一个台阶和拥抱，先让你知道「我们没有散」" },
+    { t:"Q", s:4, text:"给你一点空间，但让你感觉到 TA 没走远" } ] },
+  { q: "哪种告白方式最戳你？", opts: [
+    { t:"X", s:1, text:"在某个平平常常的瞬间，TA 突然认真地说「我想和你在一起」" },
+    { t:"S", s:2, text:"TA 郑重地约你见面，把心意和未来的打算一起说清楚" },
+    { t:"W", s:3, text:"没有盛大的仪式，是日积月累的温柔让你自然确定了答案" },
+    { t:"Q", s:4, text:"一封手写的长信，或一条斟酌了很久的深夜消息" } ] },
+  { q: "你最容易在哪里注意到一个人？", opts: [
+    { t:"X", s:1, text:"兴趣社群、活动局上，那个最会带动气氛的人" },
+    { t:"W", s:2, text:"常去的店里，那个对店员都很温柔的人" },
+    { t:"S", s:3, text:"工作或学习场合，那个做事靠谱、说到做到的人" },
+    { t:"Q", s:4, text:"社交软件或同好圈子里，那个发言很有想法的人" } ] },
+  { q: "你的社交账号动态，最接近哪种状态？", opts: [
+    { t:"X", s:1, text:"经常分享生活：吃的、玩的、突发奇想" },
+    { t:"W", s:2, text:"偶尔更新，多是温暖的日常碎片" },
+    { t:"S", s:3, text:"很少发，发也是工作或正经事" },
+    { t:"Q", s:4, text:"基本不发，更喜欢悄悄观察别人" } ] },
+  { q: "你心中恋爱最好的状态是？", opts: [
+    { t:"X", s:1, text:"两个人永远有新的话题和新的玩法" },
+    { t:"W", s:2, text:"一起把日子过好，一屋两人三餐四季" },
+    { t:"S", s:3, text:"各自努力，互为底气，一起变成更好的人" },
+    { t:"Q", s:4, text:"不用说太多，一个眼神就懂彼此" } ] },
+  { q: "如果 TA 送你礼物，你最想要哪一种？", opts: [
+    { t:"X", s:1, text:"一场说走就走的小旅行，或两张演出票" },
+    { t:"W", s:2, text:"亲手做的东西：一顿饭、一个手工小物" },
+    { t:"S", s:3, text:"你正需要的实用好物，说明 TA 真的在关心你的生活" },
+    { t:"Q", s:4, text:"一本书或一张歌单，里面藏着 TA 想对你说的话" } ] },
+  { q: "此刻的你，对恋爱的真实想法是？", opts: [
+    { t:"X", s:1, text:"很想谈！已经在主动创造机会了" },
+    { t:"W", s:2, text:"期待，觉得一切会慢慢好起来" },
+    { t:"S", s:3, text:"想谈，但要先把手头的事情处理好" },
+    { t:"Q", s:4, text:"随缘吧，一个人也挺好的" } ] }
+];
+
+const TIMELINES = {
+  A: { range:"0–1 个月", title:"缘分已经在门口",
+    desc:"你现在的状态很开放：愿意出门、愿意表达、愿意让新的人走进生活。而恋爱这件事，最偏爱「准备好的人」。你身边大概率已经出现了可发展的信号——某个聊得来的人、某次没后续的认识，都值得再推进一步。",
+    tips:["主动发起一次邀约，哪怕只是一顿饭、一场电影","把「等别人来追」换成「我也可以先开口」","近期收到的聚会邀请，尽量别推"],
+    quote:"不是缘分来得快，是你终于站在了缘分看得见的地方。" },
+  B: { range:"1–3 个月", title:"正在靠近的路上",
+    desc:"你对恋爱有期待，也有自己的节奏——不封闭，但不会轻易交出主动权。接下来的一到三个月，你的生活圈很可能出现新变量：新环境、新圈子、朋友的新介绍，都是缘分的入口。",
+    tips:["答应一次「可去可不去」的局","把常聊的人从线上约到线下","整理好自己的状态，以最好的精神面貌进入新场景"],
+    quote:"你只管把日子过亮，那个人会循着光来。" },
+  C: { range:"3–6 个月", title:"需要一点铺垫的时间",
+    desc:"你不是不想恋爱，而是「生活优先级」排得很满：工作、目标、自我要求，把感情往后放了。你的缘分更像「水到渠成」型——当你阶段性的忙碌落地、心态松下来，那个人出现的概率会明显变大。",
+    tips:["给生活留一块「不为什么」的时间，纯玩、纯放松","培养一个能认识同好的新爱好","别用「太忙了」拒绝所有可能，留一道门缝"],
+    quote:"好的恋爱不怕晚，怕的是你忙到没空抬头。" },
+  D: { range:"6–12 个月", title:"在你更爱自己之后",
+    desc:"你目前更享受独处，对「进入一段关系」持谨慎甚至保留态度——这不是坏事，说明你对自己和感情都有要求。你的缘分偏向「慢热型」：往往从一个同好、一次深聊开始，慢慢升温。给自己半年到一年，先成为更松弛的自己。",
+    tips:["不为了恋爱而社交，但为了兴趣可以多出门","从低压力的连接开始：同好群、线下活动","遇到聊得来的人，允许自己多聊一句"],
+    quote:"你不是不被爱，你是在等一场不必将就的爱。" }
+};
+
+const TYPES = {
+  W: { name:"暖阳型", em:"☀️", color:"#F0A35E", title:"你的 TA，像冬天的热可可",
+    look:"TA 给人的第一感觉不是惊艳，而是「舒服」。浅色毛衣、帆布包，穿搭干净柔软；笑起来眼睛弯弯的，你很容易被那个笑容击中。TA 的温柔不在嘴上，在细节里——记得你不吃香菜，降温时问你穿够没有，你情绪不好时，TA 不追问，只是陪着。",
+    job:"TA 可能从事：教育、医护、设计、咖啡烘焙、内容运营等需要耐心和审美的领域；也可能只是把生活经营得很温暖的普通上班族。",
+    meet:"朋友组的饭局上，TA 坐在你旁边，自然地帮你添了一次茶；或者你常去的那家店里，你们从点头之交，慢慢变成「今天也来了？」的默契。你们的开始没有烟花，但回想起来，每一步都很安心。",
+    daily:"一起逛超市，为买哪种酸奶讨论五分钟；周末赖床，轮流起来做早午餐；TA 会在你的包里塞小零食，聊天记录里最多的是「吃了吗」「到家说」。",
+    tip:"你的缘分往往藏在「重复出现的场景」里——常去的店、固定的局。别忽略那个一直在你身边的人。",
+    quote:"这个世界催你长大，只有 TA 心疼你累不累。" },
+  S: { name:"山峰型", em:"⛰️", color:"#7B5E4B", title:"你的 TA，是让你安心的大人",
+    look:"身姿挺拔，衬衫、深色外套是安全区，手腕上可能有一块表。话不多，但每句都有分量，人群中自带一种「稳」的气场。说到做到是 TA 的底线：答应你的事，不提醒也会记得；你犹豫时，TA 帮你理清思路，但尊重你的决定。",
+    job:"TA 可能从事：管理岗、金融、工程、医疗、法律、创业等需要扛事的领域；或任何行业里那个「出了问题大家第一个想到的人」。",
+    meet:"工作对接、行业活动，或靠谱朋友（甚至长辈）的介绍——你们的认识可能一点都不浪漫，但越接触越觉得「这个人不一样」。TA 的喜欢不喧嚣，是把你的事，当成自己的事。",
+    daily:"接你下班时车里备着水；你随口说想学什么，TA 默默查好了课程；「未来」这个词，TA 会很认真地和你一起写进计划里。",
+    tip:"别被 TA 的「不浪漫」劝退。山峰型的人，告白可能只有一次，但行动每天都在。",
+    quote:"TA 的爱不在情话里，在每一件说到做到的小事里。" },
+  X: { name:"星光型", em:"✨", color:"#E9B949", title:"你的 TA，让平凡日子发光",
+    look:"TA 在人群里很有辨识度：有风格的穿搭、笑起来特别亮的眼睛，或是一开口就让人想听下去的表达力。会乐器、会拍照、会讲段子，总有至少一样拿得出手的「光」。TA 的喜欢热烈直接，藏不住，也懒得藏；偶尔的幼稚，是只对你可见的特权。",
+    job:"TA 可能从事：内容创作、音乐、艺术设计、互联网、市场策划等创意型领域；或是任何职业里那个「最会玩」的人。",
+    meet:"Livehouse、展览、剧本杀、兴趣社群，或一场旅行。你们很可能因为「同时笑出声」或「喜欢同一个冷门歌手」而搭上第一句话。那天之后，你的日常开始有了新剧情。",
+    daily:"Citywalk 走到腿软还不想回家；共享歌单越来越长；聊天记录翻不到头，全是梗和「哈哈哈哈哈」；纪念日不一定隆重，但一定有创意。",
+    tip:"星光型的人出现得很快，别因为「太快」而怀疑真心。看 TA 玩闹之外，是否记得你的正经事。",
+    quote:"平凡的日子还在，只是从此会发光。" },
+  Q: { name:"清泉型", em:"🌊", color:"#6FA8A0", title:"你的 TA，是慢热的深情",
+    look:"干净清爽，气质安静，可能戴细框眼镜，笑起来有点腼腆。在人群里不抢话，但认真倾听的样子让你印象深刻。TA 观察力极强，你随口说过的话都记得；喜欢你的方式可能是：分享一首歌，或留一条只有你们懂的评论。TA 慢热，可一旦认定，就很长情。",
+    job:"TA 可能从事：研究、写作、技术开发、图书出版、学术等需要沉潜的领域；或是任何行业里那个「安静但很有想法」的人。",
+    meet:"书店、读书会、一门课程，或网络同好社群——你们先从「聊得来」开始，在某次深夜长谈之后，突然意识到彼此的位置不一样了。也有不小概率是老同学、旧相识。",
+    daily:"并排坐着各自看书，偶尔念一段给对方听；分享小众电影和音乐，看完认真交换感受；深夜的对话框里，是白天不好意思说出口的心里话。",
+    tip:"清泉型的缘分需要一点耐心。如果你察觉到了好感，不妨由你来发那第一条消息——TA 可能等你很久了。",
+    quote:"最好的懂得，是不用说太多，一个眼神就够。" }
+};
+
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let advanceTimer = null;
+
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["screen-welcome","screen-quiz","screen-result"].forEach(s => $(s).hidden = (s !== id));
+  window.scrollTo(0, 0);
+}
+
+function startQuiz(){ clearTimeout(advanceTimer); advanceTimer = null; current = 0; answers.fill(null); show("screen-quiz"); renderQuestion(); }
+function restart(){ clearTimeout(advanceTimer); advanceTimer = null; show("screen-welcome"); }
+
+function renderQuestion(){
+  const q = QUESTIONS[current];
+  $("progressNum").textContent = (current + 1) + " / " + QUESTIONS.length;
+  $("progressFill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+  $("qTitle").textContent = "Q" + (current + 1) + ". " + q.q;
+  $("prevBtn").disabled = (current === 0);
+  const box = $("qOptions");
+  box.innerHTML = "";
+  const letters = ["A","B","C","D"];
+  q.opts.forEach((o, idx) => {
+    const div = document.createElement("div");
+    div.className = "option" + (answers[current] === idx ? " selected" : "");
+    div.innerHTML = '<span class="letter">' + letters[idx] + '</span><span>' + o.text + '</span>';
+    div.onclick = () => selectOption(idx);
+    box.appendChild(div);
+  });
+  const qb = $("questionBox");
+  qb.classList.remove("fade-in"); void qb.offsetWidth; qb.classList.add("fade-in");
+}
+
+function selectOption(idx){
+  if (advanceTimer) return; /* 跳题过渡期间忽略重复点击，防止连点跳题 */
+  answers[current] = idx;
+  renderQuestion();
+  advanceTimer = setTimeout(() => {
+    advanceTimer = null;
+    if (current < QUESTIONS.length - 1) { current++; renderQuestion(); }
+    else { showResult(); }
+  }, 260);
+}
+
+function prevQuestion(){
+  if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+  if (current > 0) { current--; renderQuestion(); }
+}
+
+function computeResult(){
+  const counts = { W:0, S:0, X:0, Q:0 };
+  let time = 0;
+  answers.forEach((a, i) => { const o = QUESTIONS[i].opts[a]; counts[o.t]++; time += o.s; });
+  let max = Math.max(counts.W, counts.S, counts.X, counts.Q);
+  let tied = ["W","S","X","Q"].filter(k => counts[k] === max);
+  /* 平票时以第 7 题（告白题）的选择为准 */
+  let type = tied.length === 1 ? tied[0] : QUESTIONS[6].opts[answers[6]].t;
+  let band = time <= 20 ? "A" : time <= 29 ? "B" : time <= 38 ? "C" : "D";
+  return { type, band, time };
+}
+
+function showResult(){
+  /* 保险：存在未作答题时，先跳到该题，绝不输出空报告 */
+  const firstEmpty = answers.findIndex(a => a === null);
+  if (firstEmpty !== -1) { current = firstEmpty; show("screen-quiz"); renderQuestion(); return; }
+  const r = computeResult();
+  const tl = TIMELINES[r.band], ty = TYPES[r.type];
+  $("badgeTime").textContent = tl.range;
+  $("badgeType").textContent = ty.em + " " + ty.name;
+  $("tlTitle").textContent = tl.range + " · " + tl.title;
+  $("tlDesc").textContent = tl.desc;
+  $("tlTips").innerHTML = tl.tips.map(t => "<li>" + t + "</li>").join("");
+  $("tlQuote").textContent = tl.quote;
+  $("typeTag").style.background = ty.color;
+  $("tyTitle").textContent = ty.em + " " + ty.name + " · " + ty.title;
+  $("tyLook").textContent = ty.look;
+  $("tyJob").textContent = ty.job;
+  $("tyMeet").textContent = ty.meet;
+  $("tyDaily").textContent = ty.daily;
+  $("tyTip").textContent = ty.tip;
+  $("tyQuote").textContent = ty.quote;
+  $("progressFill").style.width = "100%";
+  show("screen-result");
+}
+
+function copyResult(){
+  const r = computeResult();
+  const tl = TIMELINES[r.band], ty = TYPES[r.type];
+  const text = "我的恋爱时间线报告💛\n🕐 时间线：" + tl.range + " · " + tl.title +
+    "\n" + ty.em + " 对象画像：" + ty.name + " · " + ty.title +
+    "\n金句：" + ty.quote + "\n（娱乐向心理测试，仅供娱乐参考）";
+  const done = () => { const t = $("toast"); t.style.opacity = 1; setTimeout(() => t.style.opacity = 0, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else { fallbackCopy(text, done); }
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement("textarea");
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); done(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
